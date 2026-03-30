@@ -1,25 +1,25 @@
-package your.mod.example.core.client;
+package org.vmstudio.swimmingfins.core.client;
 
 import org.vmstudio.visor.api.VisorAPI;
 import org.vmstudio.visor.api.common.addon.VisorAddon;
-import your.mod.example.core.client.overlays.VROverlayExample;
-import your.mod.example.core.common.VisorExample;
+import org.vmstudio.swimmingfins.core.client.overlays.VROverlaySwimmingFins;
+import org.vmstudio.swimmingfins.core.common.VisorSwimmingFins;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-public class ExampleAddonClient implements VisorAddon {
+public class SwimmingFinsAddonClient implements VisorAddon {
     @Override
     public void onAddonLoad() {
         VisorAPI.addonManager().getRegistries()
                 .overlays()
                 .registerComponents(
                         List.of(
-                                new VROverlayExample(
+                                new VROverlaySwimmingFins(
                                         this,
-                                        VROverlayExample.ID
+                                        VROverlaySwimmingFins.ID
                                 )
                         )
                 );
@@ -27,19 +27,19 @@ public class ExampleAddonClient implements VisorAddon {
 
     @Override
     public @Nullable String getAddonPackagePath() {
-        return "your.mod.example.core.client";
+        return "org.vmstudio.swimmingfins.core.client";
     }
 
     @Override
     public @NotNull String getAddonId() {
-        return VisorExample.MOD_ID;
+        return VisorSwimmingFins.MOD_ID;
     }
     @Override
     public @NotNull Component getAddonName() {
-        return Component.literal(VisorExample.MOD_NAME);
+        return Component.literal(VisorSwimmingFins.MOD_NAME);
     }
     @Override
     public String getModId() {
-        return VisorExample.MOD_ID;
+        return VisorSwimmingFins.MOD_ID;
     }
 }
